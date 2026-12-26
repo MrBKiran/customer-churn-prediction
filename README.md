@@ -2,7 +2,37 @@
 
 **Live page:** https://mrbkiran.github.io/customer-churn-prediction/
 
-Estimate which accounts in a historical telecom sample resemble churned customers, with a single-account form, a batch report and a review flag for scores near the cut-off.
+## What it does
+
+A telecom company wants to know which accounts to contact before they leave. Given an account's contract, services, tenure and charges, this project gives a churn risk score, marks the top-scoring accounts for a contact list, and flags scores near the cut-off for a person to review. You can score one account or upload a CSV of many.
+
+It learns from one snapshot of past customers, so a score means "looks like the customers who left", not "will leave by a certain date".
+
+## Architecture
+
+```mermaid
+flowchart LR
+    csv[("Telco CSV")] --> schema["schema.py<br/>check rows"]
+    schema --> train["train.py<br/>logistic and CatBoost,<br/>70/15/15 split"]
+    train --> model[("artifacts/model.joblib")]
+    model --> predict["predict.py<br/>score and flag"]
+    predict --> app["Streamlit app"]
+    model --> app
+    schema --> export["export.py<br/>fit logistic"]
+    export --> json[("docs/data.json")]
+    json --> page["Web page<br/>model.js scores in the browser"]
+```
+
+| File | What it does |
+|---|---|
+| `src/churn/schema.py` | Required columns, type conversion, and rejecting bad rows with a reason |
+| `src/churn/train.py` | Trains both models, picks one on validation, reports once on test |
+| `src/churn/threshold.py` | Sets the contact cut-off at the top 10% of validation scores |
+| `src/churn/explain.py` | Permutation importance, and how one account differs from a typical one |
+| `src/churn/predict.py` | Scores accounts and warns about unseen or missing values |
+| `src/churn/export.py` | Writes the logistic model's numbers for the web page |
+| `app/streamlit_app.py` | Single-account form and batch report |
+| `docs/` | The web page: the same logistic formula in JavaScript |
 
 ## Setup (Windows PowerShell, Python 3.11)
 
@@ -20,10 +50,6 @@ Tests run offline on generated examples and need no account.
 ## Data
 
 Download [Telco-Customer-Churn.csv](https://raw.githubusercontent.com/IBM-Labs/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv) (IBM Labs) to `data/raw/telco.csv`. Check its terms before redistributing; it is not committed here.
-
-## How it works
-
-`CSV or table -> src/churn/ (validate, features, model, evaluate) -> app/streamlit_app.py`
 
 ## Results
 
