@@ -1,0 +1,135 @@
+{
+  "rows": {
+    "train": 4930,
+    "validation": 1056,
+    "test": 1057,
+    "rejected": 0
+  },
+  "seed": 42,
+  "chosen": "catboost",
+  "validation": {
+    "logistic": {
+      "roc_auc": 0.8453124999999999,
+      "average_precision": 0.6309718210450084,
+      "brier": 0.13666692788617302,
+      "recall_top_decile": 0.275
+    },
+    "catboost": {
+      "roc_auc": 0.850239322533137,
+      "average_precision": 0.6545272001796595,
+      "brier": 0.13386611236191256,
+      "recall_top_decile": 0.28214285714285714
+    }
+  },
+  "test": {
+    "logistic": {
+      "roc_auc": 0.8447554756576292,
+      "average_precision": 0.6578113009468749,
+      "brier": 0.13618480785968803,
+      "recall_top_decile": 0.28825622775800713
+    },
+    "catboost": {
+      "roc_auc": 0.8415865649191033,
+      "average_precision": 0.6646746695806235,
+      "brier": 0.13645836072488982,
+      "recall_top_decile": 0.2846975088967972
+    }
+  },
+  "test_by_tenure": {
+    "0-12": {
+      "support": 322,
+      "churned": 148,
+      "roc_auc": 0.7887154395775086
+    },
+    "13-24": {
+      "support": 157,
+      "churned": 54,
+      "roc_auc": 0.7758000719165767
+    },
+    "25-48": {
+      "support": 230,
+      "churned": 53,
+      "roc_auc": 0.7993817290267562
+    },
+    "49+": {
+      "support": 348,
+      "churned": 26,
+      "roc_auc": 0.8322981366459629
+    }
+  },
+  "top_decile_cutoff": 0.6447437734061061,
+  "validation_cutoffs": [
+    {
+      "cutoff": 0.2,
+      "flagged": 513,
+      "precision": 0.47953216374269003,
+      "recall": 0.8785714285714286
+    },
+    {
+      "cutoff": 0.3,
+      "flagged": 429,
+      "precision": 0.5314685314685315,
+      "recall": 0.8142857142857143
+    },
+    {
+      "cutoff": 0.4,
+      "flagged": 318,
+      "precision": 0.5943396226415094,
+      "recall": 0.675
+    },
+    {
+      "cutoff": 0.5,
+      "flagged": 222,
+      "precision": 0.6801801801801802,
+      "recall": 0.5392857142857143
+    },
+    {
+      "cutoff": 0.6,
+      "flagged": 138,
+      "precision": 0.717391304347826,
+      "recall": 0.3535714285714286
+    },
+    {
+      "cutoff": 0.7,
+      "flagged": 76,
+      "precision": 0.75,
+      "recall": 0.20357142857142857
+    }
+  ],
+  "global_importance": [
+    [
+      "tenure",
+      0.1108
+    ],
+    [
+      "Contract",
+      0.0731
+    ],
+    [
+      "TotalCharges",
+      0.0336
+    ],
+    [
+      "InternetService",
+      0.0233
+    ],
+    [
+      "MonthlyCharges",
+      0.0226
+    ],
+    [
+      "TechSupport",
+      0.0134
+    ],
+    [
+      "OnlineSecurity",
+      0.0113
+    ],
+    [
+      "PaperlessBilling",
+      0.0113
+    ]
+  ],
+  "latency_ms_p95_single_row": 1.203634999001224,
+  "device": "CPU, Python 3.11.9"
+}
