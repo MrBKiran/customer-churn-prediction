@@ -11,7 +11,7 @@ It learns from one snapshot of past customers, so a score means "looks like the 
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     csv[("Telco CSV")] --> schema["schema.py<br/>check rows"]
     schema --> train["train.py<br/>logistic and CatBoost,<br/>70/15/15 split"]
     train --> model[("artifacts/model.joblib")]
