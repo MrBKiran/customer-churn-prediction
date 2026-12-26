@@ -1,5 +1,7 @@
 # Customer Churn Prediction
 
+**Live page:** https://mrbkiran.github.io/customer-churn-prediction/
+
 Estimate which accounts in a historical telecom sample resemble churned customers, with a single-account form, a batch report and a review flag for scores near the cut-off.
 
 ## Setup (Windows PowerShell, Python 3.11)
