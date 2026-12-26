@@ -41,3 +41,13 @@ Full run record: `reports/metrics.json`.
 ## Limitations
 
 Snapshot classification only: there is no timeline, so no forecast horizon. Local signals show model sensitivity, not what would retain a customer. Global importance uses permutation importance instead of SHAP.
+
+## Web page
+
+`docs/` is a static page. It runs the logistic regression model in the browser. Uploaded CSV files never leave the browser.
+
+```
+python -m http.server -d docs
+```
+
+Then open http://localhost:8000. To refresh the page's data, install `requirements-dev.txt` and run `python -m churn.export` with `PYTHONPATH=src`. `tests/test_site.py` checks the page against the Python code and needs Node.

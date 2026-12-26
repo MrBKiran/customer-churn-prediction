@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which customers look like leavers?</title>
+<meta name="description" content="Change an account and see how closely it resembles telecom customers who left.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>:root{--accent-light:#b4234a;--accent-dark:#f0718f}</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Which customers look like leavers?</h1>
+<p>Change an account and see how closely it resembles telecom customers who left.</p>
+<p class="small"><a href="#evidence">How well it works</a> &nbsp; <a href="https://github.com/MrBKiran/customer-churn-prediction">Source code</a></p>
+</div></header>
+<main>
+<div class="wrap layout">
+<div class="controls"></div>
+<section class="stage" aria-live="polite"><div id="result"></div><h3>Score many accounts</h3><div id="batch"></div></section>
+</div>
+<div class="wrap evidence" id="evidence"></div>
+</main>
+<footer class="wrap small muted" style="padding-bottom:32px">Data: IBM Labs Telco customer churn sample. The customers are fictional.</footer>
+<div id="tip" role="tooltip"></div>
+<noscript><p class="wrap">This page needs JavaScript.</p></noscript>
+<script src="common.js"></script>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
